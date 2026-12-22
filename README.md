@@ -8,8 +8,12 @@
 
 Browse the activities of every installed app and launch them directly.
 
-Development & Design: Haoyang
+## Download
 
+<p >
+ 
+ <a href="https://play.google.com/store/apps/details?id=com.gnayoah.activitytap"> <img  height="40" alt="718340102-551d31e5-fa20-47ef-807a-97472977d15d" src="https://github.com/user-attachments/assets/1ff9c14b-8624-4c31-9af2-38e78ff15e35" /></a>
+ 
 
 ## Introduce
 
@@ -21,16 +25,6 @@ ActivityTap lists every app installed on your device, shows the activities each 
 - **HyperOS style**: built with Jetpack Compose and [miuix](https://github.com/compose-miuix-ui/miuix), with a liquid-glass bottom bar, light and dark themes, and Chinese and English interfaces.
 
 Requires Android 8.0 or later. Only exported activities can be launched by other apps, so some pages in the list may refuse to open.
-
-## Download
-
-Download the latest APK from [Releases](https://github.com/DropWave/SettingPro/releases).
-
-## Licence
-
-This project is open source under the AGPL-3.0 license, please refer to the [LICENSE](https://github.com/DropWave/SettingPro/blob/main/LICENSE) for details.
-
-Clicking the Star and helping to improve this project is the best donation to us
 
 ## Star History
 
