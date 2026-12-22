@@ -6,9 +6,9 @@
 ![version](https://img.shields.io/github/v/release/Dropwave/Settingpro)
 ![download](https://img.shields.io/github/downloads/DropWave/SettingPro/total)
 
-Quickly launch some pages and create shortcuts by applying the activity package name.
+Browse the activities of every installed app and launch hidden pages directly.
 
-Developmen & Design: Gnayoah
+Development & Design: Haoyang
 
 
 ## Introduce
@@ -21,6 +21,10 @@ SettingPro (隐启设置) lists every app installed on your device and shows the
 - **HyperOS style**: built with Jetpack Compose and [miuix](https://github.com/compose-miuix-ui/miuix), with a liquid-glass bottom bar, light and dark themes, and Chinese and English interfaces.
 
 Requires Android 8.0 or later. Only exported activities can be launched by other apps, so some pages in the list may refuse to open.
+
+## Download
+
+Download the latest APK from [Releases](https://github.com/DropWave/SettingPro/releases).
 
 ## Licence
 
