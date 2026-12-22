@@ -1,5 +1,7 @@
 package com.activitytap.app.ui
 
+import android.content.Intent
+import android.net.Uri
 import androidx.activity.compose.LocalActivity
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -40,7 +42,7 @@ import top.yukonga.miuix.kmp.basic.Text
 import top.yukonga.miuix.kmp.basic.TextButton
 import top.yukonga.miuix.kmp.basic.TopAppBar
 import top.yukonga.miuix.kmp.icon.MiuixIcons
-import top.yukonga.miuix.kmp.icon.symbol.ChevronForward
+import top.yukonga.miuix.kmp.preference.ArrowPreference
 import top.yukonga.miuix.kmp.theme.MiuixTheme
 import top.yukonga.miuix.kmp.utils.overScrollVertical
 import top.yukonga.miuix.kmp.window.WindowDialog
@@ -81,14 +83,12 @@ fun SettingsScreen(
             item(key = "privacy") {
                 SmallTitle(text = stringResource(R.string.section_privacy))
                 Card(modifier = Modifier.padding(horizontal = 12.dp)) {
-                    BasicComponent(
+                    ArrowPreference(
                         title = stringResource(R.string.privacy_policy),
-                        endActions = { ArrowIcon() },
                         onClick = onOpenPolicy,
                     )
-                    BasicComponent(
+                    ArrowPreference(
                         title = stringResource(R.string.revoke_consent),
-                        endActions = { ArrowIcon() },
                         onClick = { showRevokeDialog = true },
                     )
                 }
@@ -96,11 +96,27 @@ fun SettingsScreen(
             item(key = "about") {
                 SmallTitle(text = stringResource(R.string.section_about))
                 Card(modifier = Modifier.padding(horizontal = 12.dp)) {
+                    // 版本号与标题同一行，显示在右侧
                     BasicComponent(
                         title = stringResource(R.string.version),
-                        summary = versionName ?: stringResource(R.string.unknown),
+                        endActions = {
+                            Text(
+                                text = versionName ?: stringResource(R.string.unknown),
+                                style = MiuixTheme.textStyles.body2,
+                                color = MiuixTheme.colorScheme.onSurfaceVariantActions,
+                            )
+                        },
                     )
-                    BasicComponent(title = stringResource(R.string.developer), summary = "Haoyang")
+                    // 项目仓库，用浏览器打开
+                    ArrowPreference(
+                        title = stringResource(R.string.github),
+                        summary = GITHUB_REPO,
+                        onClick = {
+                            runCatching {
+                                context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(GITHUB_URL)))
+                            }
+                        },
+                    )
                 }
             }
         }
@@ -183,11 +199,6 @@ private fun LanguageItem() {
     }
 }
 
-@Composable
-private fun ArrowIcon() {
-    Icon(
-        imageVector = rememberSymbol(MiuixIcons.Symbol.ChevronForward),
-        contentDescription = null,
-        tint = MiuixTheme.colorScheme.onSurfaceVariantActions,
-    )
-}
+private const val GITHUB_REPO = "Gnayoah/ActivityTap"
+private const val GITHUB_URL = "https://github.com/$GITHUB_REPO"
+

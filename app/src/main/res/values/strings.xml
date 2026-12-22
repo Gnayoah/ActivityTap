@@ -7,6 +7,11 @@
     <string name="no_permission_title">No access to app list</string>
     <string name="no_permission_body">Allow access to installed apps so the list can be shown.</string>
     <string name="grant_permission">Grant</string>
+    <string name="refresh_pull">Pull down to refresh</string>
+    <string name="refresh_release">Release to refresh</string>
+    <string name="refresh_running">Refreshing…</string>
+    <string name="refresh_done">Refreshed</string>
+    <string name="search_activity_hint">Search activities</string>
     <string name="no_match">No matching apps</string>
     <string name="more">More</string>
     <string name="sort_name">Sort by name</string>
@@ -44,7 +49,7 @@
     <string name="section_about">About</string>
     <string name="version">Version</string>
     <string name="unknown">Unknown</string>
-    <string name="developer">Developer &amp; design</string>
+    <string name="github">GitHub</string>
 
     <!-- 首次使用弹窗 -->
     <string name="agree">Agree</string>

@@ -1,5 +1,10 @@
 package com.activitytap.app.ui
 
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import top.yukonga.miuix.kmp.basic.InputField
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.widget.Toast
@@ -56,6 +61,8 @@ fun AppDetailScreen(
     val detail by produceState<AppDetail?>(null, packageName) {
         value = AppRepository.loadDetail(context, packageName)
     }
+    // 按活动类名搜索（不区分大小写）
+    var query by rememberSaveable { mutableStateOf("") }
 
     fun copy(text: String) {
         context.getSystemService<ClipboardManager>()
@@ -102,16 +109,33 @@ fun AppDetailScreen(
                     )
                 }
             }
+            item(key = "search") {
+                InputField(
+                    query = query,
+                    onQueryChange = { query = it },
+                    onSearch = {},
+                    expanded = false,
+                    onExpandedChange = {},
+                    label = stringResource(R.string.search_activity_hint),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 12.dp, vertical = 6.dp),
+                )
+            }
             item(key = "title") {
                 SmallTitle(text = stringResource(R.string.activities_title, d.activities.size))
             }
+            val q = query.trim()
+            val shown = if (q.isEmpty()) d.activities else d.activities.filter { it.name.contains(q, ignoreCase = true) }
             if (d.activities.isEmpty()) {
                 item(key = "empty") { EmptyHint(stringResource(R.string.no_activities)) }
+            } else if (shown.isEmpty()) {
+                item(key = "no_match") { EmptyHint(stringResource(R.string.no_match)) }
             }
-            itemsIndexed(d.activities, key = { _, a -> a.name }) { index, activity ->
+            itemsIndexed(shown, key = { _, a -> a.name }) { index, activity ->
                 ActivityItem(
                     activity = activity,
-                    modifier = Modifier.cardGroupItem(index, d.activities.size),
+                    modifier = Modifier.cardGroupItem(index, shown.size),
                     onClick = {
                         AppRepository.launch(context, packageName, activity.name)?.let {
                             Toast.makeText(context, it, Toast.LENGTH_SHORT).show()

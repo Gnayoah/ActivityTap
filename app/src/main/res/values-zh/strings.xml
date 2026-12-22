@@ -6,6 +6,11 @@
     <string name="no_permission_title">没有权限</string>
     <string name="no_permission_body">需要授予“获取应用列表”权限才能显示已安装的应用。</string>
     <string name="grant_permission">去授权</string>
+    <string name="refresh_pull">下拉刷新</string>
+    <string name="refresh_release">松开刷新</string>
+    <string name="refresh_running">正在刷新…</string>
+    <string name="refresh_done">刷新成功</string>
+    <string name="search_activity_hint">搜索活动名</string>
     <string name="no_match">没有匹配的应用</string>
     <string name="more">更多</string>
     <string name="sort_name">按名称排序</string>
@@ -41,7 +46,7 @@
     <string name="section_about">关于</string>
     <string name="version">版本</string>
     <string name="unknown">未知</string>
-    <string name="developer">开发 &amp; 设计</string>
+    <string name="github">GitHub</string>
 
     <!-- 首次使用弹窗 -->
     <string name="agree">同意</string>

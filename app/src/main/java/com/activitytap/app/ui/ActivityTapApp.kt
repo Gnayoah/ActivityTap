@@ -62,8 +62,11 @@ fun ActivityTapApp() {
         // 递增即重新加载应用列表
         var reloadKey by remember { mutableIntStateOf(0) }
         // 原始列表（含本应用）；界面上始终排除本应用自己
+        // 下拉刷新进行中；重新读取完成后收起
+        var refreshing by remember { mutableStateOf(false) }
         val rawApps by produceState<List<AppInfo>?>(null, agreed, reloadKey) {
             value = if (agreed) AppRepository.loadApps(context) else null
+            refreshing = false
         }
         val apps = remember(rawApps) { rawApps?.filter { it.packageName != context.packageName } }
         // 读到的列表只有自己（或为空）= 没有获取应用列表的权限
@@ -154,6 +157,11 @@ fun ActivityTapApp() {
                             0 -> AppListScreen(
                                 apps = apps,
                                 noPermission = noPermission,
+                                refreshing = refreshing,
+                                onRefresh = {
+                                    refreshing = true
+                                    reloadKey++
+                                },
                                 onGrantPermission = onGrantPermission,
                                 query = query,
                                 onQueryChange = { query = it },

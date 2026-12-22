@@ -8,6 +8,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import top.yukonga.miuix.kmp.basic.ButtonDefaults
+import top.yukonga.miuix.kmp.preference.ArrowPreference
+import top.yukonga.miuix.kmp.basic.PullToRefresh
 import top.yukonga.miuix.kmp.basic.Text
 import top.yukonga.miuix.kmp.basic.TextButton
 import androidx.compose.foundation.background
@@ -56,6 +58,9 @@ fun AppListScreen(
     /** 没有获取应用列表的权限：列表中间显示提示和授权按钮 */
     noPermission: Boolean,
     onGrantPermission: () -> Unit,
+    /** 下拉刷新：重新读取已安装应用 */
+    refreshing: Boolean,
+    onRefresh: () -> Unit,
     query: String,
     onQueryChange: (String) -> Unit,
     showSystemApps: Boolean,
@@ -96,13 +101,24 @@ fun AppListScreen(
             NoPermissionHint(onGrantPermission, Modifier.padding(top = padding.calculateTopPadding(), bottom = bottomPadding))
             return@Scaffold
         }
+        PullToRefresh(
+            isRefreshing = refreshing,
+            onRefresh = onRefresh,
+            contentPadding = PaddingValues(top = padding.calculateTopPadding()),
+            topAppBarScrollBehavior = scrollBehavior,
+            refreshTexts = listOf(
+                stringResource(R.string.refresh_pull),
+                stringResource(R.string.refresh_release),
+                stringResource(R.string.refresh_running),
+                stringResource(R.string.refresh_done),
+            ),
+        ) {
         LazyColumn(
             state = listState,
+            // 不设背景（否则会盖住下拉刷新指示器）；标题栏联动交给 PullToRefresh 处理
             modifier = Modifier
                 .fillMaxHeight()
-                .background(MiuixTheme.colorScheme.surface)
-                .overScrollVertical()
-                .nestedScroll(scrollBehavior.nestedScrollConnection),
+                .overScrollVertical(),
             contentPadding = PaddingValues(top = padding.calculateTopPadding(), bottom = bottomPadding),
             overscrollEffect = null,
         ) {
@@ -122,7 +138,7 @@ fun AppListScreen(
             // 不分组：用户应用在前，开启"显示系统应用"时系统应用直接接在后面
             val shown = userApps + systemApps
             itemsIndexed(shown, key = { _, app -> app.packageName }) { index, app ->
-                BasicComponent(
+                ArrowPreference(
                     modifier = Modifier
                         .then(if (index == 0) Modifier.padding(top = 6.dp) else Modifier)
                         .cardGroupItem(index, shown.size),
@@ -136,6 +152,7 @@ fun AppListScreen(
                 item(key = "empty") { EmptyHint(stringResource(R.string.no_match)) }
             }
             item(key = "bottom") { Spacer(Modifier.height(12.dp)) }
+        }
         }
     }
 }
