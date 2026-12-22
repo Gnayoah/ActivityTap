@@ -69,7 +69,7 @@
     <string name="policy_perm_title">Permissions</string>
     <string name="policy_perm">• Query all packages (QUERY_ALL_PACKAGES): needed on Android 11 and later to read the full app list.\n• Get installed apps: a runtime permission some systems require to read installed apps. You can turn it on or off at any time in the system app settings; without it the list may be incomplete.</string>
     <string name="policy_risk_title">Risks of launching activities</string>
-    <string name="policy_risk">The app can launch hidden pages in other apps. These pages may not be fully tested; using them improperly may cause the target app to misbehave or change system settings. Please proceed with care, at your own risk.</string>
+    <string name="policy_risk">The app can launch activities in other apps. Some of them may not be fully tested; using them improperly may cause the target app to misbehave or change system settings. Please proceed with care, at your own risk.</string>
     <string name="policy_rights_title">Your rights</string>
     <string name="policy_rights">You can revoke your consent in Settings, revoke granted permissions in the system settings, or uninstall the app to delete all data it stores on this device.</string>
     <string name="policy_update_title">Changes to this policy</string>

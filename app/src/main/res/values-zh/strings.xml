@@ -67,7 +67,7 @@
     <string name="policy_perm_title">权限说明</string>
     <string name="policy_perm">• 查询所有应用（QUERY_ALL_PACKAGES）：用于在 Android 11 及以上系统读取完整的应用列表。\n• 获取应用列表：部分系统要求的运行时权限，用于读取已安装应用。你可以在系统的应用设置中随时开启或关闭；关闭后应用列表可能不完整。</string>
     <string name="policy_risk_title">启动活动的风险提示</string>
-    <string name="policy_risk">本应用可以启动其他应用中被隐藏的页面。这些页面可能未经充分测试，使用不当可能导致目标应用异常或更改系统设置，请谨慎操作，风险由你自行承担。</string>
+    <string name="policy_risk">本应用可以启动其他应用中的活动页面。部分页面可能未经充分测试，使用不当可能导致目标应用异常或更改系统设置，请谨慎操作，风险由你自行承担。</string>
     <string name="policy_rights_title">你的权利</string>
     <string name="policy_rights">你可以在“设置”中撤回对本政策的同意，在系统设置中撤回已授予的权限，或卸载本应用以删除本应用在本机保存的全部数据。</string>
     <string name="policy_update_title">政策更新</string>
