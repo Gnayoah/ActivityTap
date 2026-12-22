@@ -1,3 +1,79 @@
 <resources>
     <string name="app_name">SettingPro</string>
+
+    <!-- 首页 -->
+    <string name="app_count">%d apps</string>
+    <string name="search_hint">Search app name or package</string>
+    <string name="no_permission_title">No access to app list</string>
+    <string name="no_permission_body">Allow access to installed apps so the list can be shown.</string>
+    <string name="grant_permission">Grant</string>
+    <string name="no_match">No matching apps</string>
+    <string name="more">More</string>
+    <string name="sort_name">Sort by name</string>
+    <string name="sort_install_time">Sort by install time</string>
+    <string name="sort_update_time">Sort by update time</string>
+    <string name="show_system_apps">Show system apps</string>
+    <string name="tab_apps">Home</string>
+    <string name="tab_settings">Settings</string>
+
+    <!-- 详情页 -->
+    <string name="back">Back</string>
+    <string name="copy">Copy</string>
+    <string name="copied">Copied</string>
+    <string name="version_fmt">Version %s</string>
+    <string name="activities_title">Activities (%d) · Tap to launch</string>
+    <string name="not_exported">Not exported</string>
+    <string name="disabled">Disabled</string>
+    <string name="no_activities">This app declares no activities, or they can\'t be read</string>
+    <string name="launch_no_permission">No permission to launch this activity</string>
+    <string name="launch_failed">Launch failed: %s</string>
+
+    <!-- 设置 -->
+    <string name="section_general">General</string>
+    <string name="language">Language</string>
+    <string name="lang_system">Follow system</string>
+    <string name="lang_zh">简体中文</string>
+    <string name="lang_en">English</string>
+    <string name="section_privacy">Privacy</string>
+    <string name="privacy_policy">Privacy policy</string>
+    <string name="revoke_consent">Revoke consent</string>
+    <string name="revoke_confirm_title">Revoke consent?</string>
+    <string name="revoke_confirm_message">SettingPro will stop reading your installed apps. You can agree again at any time. To also revoke the system permission, go to the system app settings.</string>
+    <string name="cancel">Cancel</string>
+    <string name="revoke">Revoke</string>
+    <string name="section_about">About</string>
+    <string name="version">Version</string>
+    <string name="unknown">Unknown</string>
+    <string name="developer">Developer &amp; design</string>
+
+    <!-- 首次使用弹窗 -->
+    <string name="agree">Agree</string>
+    <string name="disagree">Disagree</string>
+    <string name="welcome_title">Welcome to SettingPro</string>
+    <string name="consent_read_prefix">By tapping \"Agree\", you confirm that you have read and agree to the\u0020</string>
+    <string name="consent_link">Privacy Policy</string>
+    <string name="consent_read_suffix">.</string>
+    <string name="consent_body">To show and launch pages inside apps, we need to read the list of installed apps and their activities. All data is processed on this device only and is never uploaded or shared.</string>
+
+    <!-- 隐私政策 -->
+    <string name="policy_updated">Last updated: %s</string>
+    <string name="policy_date">December 21, 2026</string>
+    <string name="policy_intro_title">Introduction</string>
+    <string name="policy_intro">SettingPro (\"the app\") takes your privacy seriously. This policy explains what information the app accesses, how it is used, and your rights. Please read it carefully before using the app.</string>
+    <string name="policy_access_title">Information we access</string>
+    <string name="policy_access">• Installed apps: app name, package name, icon, version, and whether it is a system app.\n• Activity information: the activity class names each app declares in its manifest, and whether they are exported or enabled.\n\nAll of this is read on your device through Android system APIs. The app does not access your contacts, messages, location, photos, accounts or any other personal data.</string>
+    <string name="policy_use_title">How we use it</string>
+    <string name="policy_use">This information is only used to:\n• show the app list and activity list inside the app;\n• launch the activity you tap;\n• copy a package or activity name to the clipboard when you tap the copy button.</string>
+    <string name="policy_store_title">Storage and sharing</string>
+    <string name="policy_store">• The app does not connect to the internet, does not request the network permission, and never uploads any data.\n• The app contains no third-party analytics, advertising or push SDKs.\n• The app never shares, sells or transfers your information to any third party.\n• The app only stores your preferences on this device, such as whether you agreed to this policy, the language and whether to show system apps.</string>
+    <string name="policy_perm_title">Permissions</string>
+    <string name="policy_perm">• Query all packages (QUERY_ALL_PACKAGES): needed on Android 11 and later to read the full app list.\n• Get installed apps: a runtime permission some systems require to read installed apps. You can turn it on or off at any time in the system app settings; without it the list may be incomplete.</string>
+    <string name="policy_risk_title">Risks of launching activities</string>
+    <string name="policy_risk">The app can launch hidden pages in other apps. These pages may not be fully tested; using them improperly may cause the target app to misbehave or change system settings. Please proceed with care, at your own risk.</string>
+    <string name="policy_rights_title">Your rights</string>
+    <string name="policy_rights">You can revoke your consent in Settings, revoke granted permissions in the system settings, or uninstall the app to delete all data it stores on this device.</string>
+    <string name="policy_update_title">Changes to this policy</string>
+    <string name="policy_update">This policy may change with new versions; updates will be published on this page. For significant changes we will ask for your consent again in the app.</string>
+    <string name="policy_contact_title">Contact us</string>
+    <string name="policy_contact">If you have any questions about this policy, please contact us at contact@muwu.ltd.</string>
 </resources>

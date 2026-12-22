@@ -1,5 +1,7 @@
 <resources>
     <style name="Theme.SettingPro" parent="android:Theme.Material.Light.NoActionBar">
+        <!-- 与页面背景一致，避免启动或重建时露出黑色 -->
+        <item name="android:windowBackground">@color/window_background</item>
         <item name="android:statusBarColor">@android:color/transparent</item>
         <item name="android:navigationBarColor">@android:color/transparent</item>
     </style>

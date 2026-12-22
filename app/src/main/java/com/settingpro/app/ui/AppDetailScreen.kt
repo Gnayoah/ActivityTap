@@ -23,7 +23,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.res.stringResource
 import androidx.core.content.getSystemService
+import com.settingpro.app.R
 import com.settingpro.app.data.ActivityEntry
 import com.settingpro.app.data.AppDetail
 import com.settingpro.app.data.AppRepository
@@ -37,8 +39,8 @@ import top.yukonga.miuix.kmp.basic.SmallTitle
 import top.yukonga.miuix.kmp.basic.Text
 import top.yukonga.miuix.kmp.basic.TopAppBar
 import top.yukonga.miuix.kmp.icon.MiuixIcons
-import top.yukonga.miuix.kmp.icon.extended.Back
-import top.yukonga.miuix.kmp.icon.extended.Copy
+import top.yukonga.miuix.kmp.icon.symbol.Back
+import top.yukonga.miuix.kmp.icon.symbol.Copy
 import top.yukonga.miuix.kmp.theme.MiuixTheme
 import top.yukonga.miuix.kmp.utils.overScrollVertical
 
@@ -50,6 +52,7 @@ fun AppDetailScreen(
 ) {
     val context = LocalContext.current
     val scrollBehavior = MiuixScrollBehavior()
+    val versionText = stringResource(R.string.version_fmt)
     val detail by produceState<AppDetail?>(null, packageName) {
         value = AppRepository.loadDetail(context, packageName)
     }
@@ -57,7 +60,7 @@ fun AppDetailScreen(
     fun copy(text: String) {
         context.getSystemService<ClipboardManager>()
             ?.setPrimaryClip(ClipData.newPlainText("activity", text))
-        Toast.makeText(context, "已复制", Toast.LENGTH_SHORT).show()
+        Toast.makeText(context, context.getString(R.string.copied), Toast.LENGTH_SHORT).show()
     }
 
     Scaffold(
@@ -67,7 +70,7 @@ fun AppDetailScreen(
                 scrollBehavior = scrollBehavior,
                 navigationIcon = {
                     IconButton(onClick = onBack, modifier = Modifier.padding(start = 16.dp)) {
-                        Icon(imageVector = MiuixIcons.Back, contentDescription = "返回")
+                        Icon(imageVector = rememberSymbol(MiuixIcons.Symbol.Back), contentDescription = stringResource(R.string.back))
                     }
                 },
             )
@@ -92,7 +95,7 @@ fun AppDetailScreen(
                         title = label,
                         summary = buildString {
                             append(packageName)
-                            d.versionName?.let { append("\n版本 ").append(it) }
+                            d.versionName?.let { append("\n").append(versionText.format(it)) }
                         },
                         startAction = { AppIcon(packageName, Modifier.padding(end = 12.dp), size = 52.dp) },
                         endActions = { CopyButton { copy(packageName) } },
@@ -100,10 +103,10 @@ fun AppDetailScreen(
                 }
             }
             item(key = "title") {
-                SmallTitle(text = "活动（${d.activities.size}）· 点击启动")
+                SmallTitle(text = stringResource(R.string.activities_title, d.activities.size))
             }
             if (d.activities.isEmpty()) {
-                item(key = "empty") { EmptyHint("该应用没有声明活动，或无法读取") }
+                item(key = "empty") { EmptyHint(stringResource(R.string.no_activities)) }
             }
             itemsIndexed(d.activities, key = { _, a -> a.name }) { index, activity ->
                 ActivityItem(
@@ -143,8 +146,8 @@ private fun ActivityItem(
                 color = MiuixTheme.colorScheme.onSurface,
                 modifier = Modifier.weight(1f, fill = false),
             )
-            if (!activity.exported) Tag("未导出")
-            if (!activity.enabled) Tag("已禁用")
+            if (!activity.exported) Tag(stringResource(R.string.not_exported))
+            if (!activity.enabled) Tag(stringResource(R.string.disabled))
         }
         Column {
             Text(
@@ -170,8 +173,8 @@ private fun Tag(text: String) {
 private fun CopyButton(onClick: () -> Unit) {
     IconButton(onClick = onClick) {
         Icon(
-            imageVector = MiuixIcons.Copy,
-            contentDescription = "复制",
+            imageVector = rememberSymbol(MiuixIcons.Symbol.Copy),
+            contentDescription = stringResource(R.string.copy),
             tint = MiuixTheme.colorScheme.onSurfaceVariantActions,
         )
     }

@@ -1,0 +1,77 @@
+<resources>
+    <string name="app_name">隐启设置</string>
+
+    <!-- 首页 -->
+    <string name="app_count">共 %d 个应用</string>
+    <string name="search_hint">搜索应用名或包名</string>
+    <string name="no_permission_title">没有权限</string>
+    <string name="no_permission_body">需要授予“获取应用列表”权限才能显示已安装的应用。</string>
+    <string name="grant_permission">去授权</string>
+    <string name="no_match">没有匹配的应用</string>
+    <string name="more">更多</string>
+    <string name="sort_name">按名称排序</string>
+    <string name="sort_install_time">按安装时间排序</string>
+    <string name="sort_update_time">按更新时间排序</string>
+    <string name="show_system_apps">显示系统应用</string>
+    <string name="tab_apps">首页</string>
+    <string name="tab_settings">设置</string>
+
+    <!-- 详情页 -->
+    <string name="back">返回</string>
+    <string name="copy">复制</string>
+    <string name="copied">已复制</string>
+    <string name="version_fmt">版本 %s</string>
+    <string name="activities_title">活动（%d）· 点击启动</string>
+    <string name="not_exported">未导出</string>
+    <string name="disabled">已禁用</string>
+    <string name="no_activities">该应用没有声明活动，或无法读取</string>
+    <string name="launch_no_permission">没有权限启动该活动</string>
+    <string name="launch_failed">启动失败：%s</string>
+
+    <!-- 设置 -->
+    <string name="section_general">通用</string>
+    <string name="language">语言</string>
+    <string name="lang_system">跟随系统</string>
+    <string name="section_privacy">隐私</string>
+    <string name="privacy_policy">隐私政策</string>
+    <string name="revoke_consent">撤回隐私政策同意</string>
+    <string name="revoke_confirm_title">撤回同意？</string>
+    <string name="revoke_confirm_message">撤回后隐启设置将停止读取已安装应用，你可以随时重新同意。如需同时撤回系统权限，请前往系统的应用设置。</string>
+    <string name="cancel">取消</string>
+    <string name="revoke">撤回</string>
+    <string name="section_about">关于</string>
+    <string name="version">版本</string>
+    <string name="unknown">未知</string>
+    <string name="developer">开发 &amp; 设计</string>
+
+    <!-- 首次使用弹窗 -->
+    <string name="agree">同意</string>
+    <string name="disagree">不同意</string>
+    <string name="welcome_title">欢迎使用隐启设置</string>
+    <string name="consent_read_prefix">点击“同意”即表示你已阅读并同意</string>
+    <string name="consent_link">《隐私政策》</string>
+    <string name="consent_read_suffix"></string>
+    <string name="consent_body">为了展示并启动应用中的页面，我们需要读取本机已安装的应用列表及其活动信息。所有数据仅在本机处理，不会上传或共享。</string>
+
+    <!-- 隐私政策 -->
+    <string name="policy_updated">更新日期：%s</string>
+    <string name="policy_date">2026 年 12 月 21 日</string>
+    <string name="policy_intro_title">引言</string>
+    <string name="policy_intro">隐启设置（以下简称“本应用”）非常重视你的隐私。本政策说明本应用会访问哪些信息、如何使用这些信息，以及你拥有的权利。请在使用本应用前仔细阅读。</string>
+    <string name="policy_access_title">我们访问的信息</string>
+    <string name="policy_access">• 已安装应用列表：包括应用名称、包名、图标、版本号以及是否为系统应用。\n• 应用的活动（Activity）信息：各应用在清单中声明的活动类名、是否导出、是否启用。\n\n以上信息均通过 Android 系统接口在本机读取。本应用不会访问你的通讯录、短信、位置、相册、账号等其他个人信息。</string>
+    <string name="policy_use_title">信息的使用方式</string>
+    <string name="policy_use">上述信息仅用于：\n• 在本应用内展示应用列表和活动列表；\n• 在你点击时启动对应的活动页面；\n• 在你点击复制按钮时，将包名或活动名写入剪贴板。</string>
+    <string name="policy_store_title">信息的存储与共享</string>
+    <string name="policy_store">• 本应用不联网，不申请网络权限，不会上传任何数据到服务器。\n• 本应用不集成任何第三方统计、广告或推送 SDK。\n• 本应用不会与任何第三方共享、出售或转让你的信息。\n• 本应用仅在本机保存你的偏好设置，如是否同意本政策、语言、是否显示系统应用。</string>
+    <string name="policy_perm_title">权限说明</string>
+    <string name="policy_perm">• 查询所有应用（QUERY_ALL_PACKAGES）：用于在 Android 11 及以上系统读取完整的应用列表。\n• 获取应用列表：部分系统要求的运行时权限，用于读取已安装应用。你可以在系统的应用设置中随时开启或关闭；关闭后应用列表可能不完整。</string>
+    <string name="policy_risk_title">启动活动的风险提示</string>
+    <string name="policy_risk">本应用可以启动其他应用中被隐藏的页面。这些页面可能未经充分测试，使用不当可能导致目标应用异常或更改系统设置，请谨慎操作，风险由你自行承担。</string>
+    <string name="policy_rights_title">你的权利</string>
+    <string name="policy_rights">你可以在“设置”中撤回对本政策的同意，在系统设置中撤回已授予的权限，或卸载本应用以删除本应用在本机保存的全部数据。</string>
+    <string name="policy_update_title">政策更新</string>
+    <string name="policy_update">本政策可能随版本更新而调整，更新后会在本页面公布。若有重大变更，我们会在应用内再次征得你的同意。</string>
+    <string name="policy_contact_title">联系我们</string>
+    <string name="policy_contact">如对本政策有任何疑问，请发送邮件至 contact@muwu.ltd 与我们联系。</string>
+</resources>

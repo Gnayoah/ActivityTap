@@ -7,6 +7,10 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
+import androidx.compose.ui.graphics.vector.ImageVector
+import top.yukonga.miuix.kmp.symbol.VariableSymbol
+import top.yukonga.miuix.kmp.symbol.toImageVector
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -49,3 +53,8 @@ fun EmptyHint(text: String, modifier: Modifier = Modifier) {
         Text(text = text, color = MiuixTheme.colorScheme.onSurfaceVariantSummary)
     }
 }
+
+/** 把 miuix 符号图标转成 ImageVector，供只接受 ImageVector 的组件使用。 */
+@Composable
+fun rememberSymbol(symbol: VariableSymbol, weight: Float = symbol.defaultWeight): ImageVector =
+    remember(symbol, weight) { symbol.toImageVector(weight = weight) }
