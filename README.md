@@ -13,7 +13,14 @@ Developmen & Design: Gnayoah
 
 ## Introduce
 
-SettingPro can be used to enable a page/function that has been developed but hidden by the developer. It can also be used to quickly start some pages that are very hidden (such as very difficult to find functions).
+SettingPro (隐启设置) lists every app installed on your device and shows the activities each one declares, so you can open pages that are hard to reach through the normal UI, including features a developer has built but hidden.
+
+- **App list**: search by app name or package name. Sort by name, install time or update time. System apps are hidden by default and can be shown from the "More" menu.
+- **Activity details**: open an app to see its version and every activity it declares. Non-exported and disabled activities are marked. Tap an activity to launch it, or copy its package and class name.
+- **Privacy first**: everything is read and processed on the device. Nothing is uploaded and the app needs no network access.
+- **HyperOS style**: built with Jetpack Compose and [miuix](https://github.com/compose-miuix-ui/miuix), with a liquid-glass bottom bar, light and dark themes, and Chinese and English interfaces.
+
+Requires Android 8.0 or later. Only exported activities can be launched by other apps, so some pages in the list may refuse to open.
 
 ## Licence
 
