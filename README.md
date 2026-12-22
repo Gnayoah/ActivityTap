@@ -34,4 +34,4 @@ Clicking the Star and helping to improve this project is the best donation to us
 
 ## Star History
 
-[![Star History Chart](https://api.star-history.com/svg?repos=Gnayoah/SettingPro&type=Timeline)](https://star-history.com/#Gnayoah/SettingPro&Timeline)
+[![Star History Chart](https://api.star-history.com/svg?repos=Gnayoah/ActivityTap&type=Timeline)](https://star-history.com/#Gnayoah/ActivityTap&Timeline)
