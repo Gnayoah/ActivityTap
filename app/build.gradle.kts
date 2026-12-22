@@ -11,13 +11,13 @@ val keystoreProperties = Properties().apply {
 }
 
 android {
-    namespace = "com.activitytap.app"
+    namespace = "com.gnayoah.activitytap"
     compileSdk {
         version = release(37) { minorApiLevel = 2 }
     }
 
     defaultConfig {
-        applicationId = "com.activitytap.app"
+        applicationId = "com.gnayoah.activitytap"
         minSdk = 26
         targetSdk = 37
         versionCode = 20261221

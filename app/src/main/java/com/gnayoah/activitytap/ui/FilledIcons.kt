@@ -1,4 +1,4 @@
-package com.activitytap.app.ui
+package com.gnayoah.activitytap.ui
 
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.PathFillType

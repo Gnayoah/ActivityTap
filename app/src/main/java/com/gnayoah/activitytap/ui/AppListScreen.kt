@@ -1,4 +1,4 @@
-package com.activitytap.app.ui
+package com.gnayoah.activitytap.ui
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -33,9 +33,9 @@ import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import com.activitytap.app.R
-import com.activitytap.app.data.AppInfo
-import com.activitytap.app.data.SortMode
+import com.gnayoah.activitytap.R
+import com.gnayoah.activitytap.data.AppInfo
+import com.gnayoah.activitytap.data.SortMode
 import top.yukonga.miuix.kmp.basic.BasicComponent
 import top.yukonga.miuix.kmp.basic.DropdownImpl
 import top.yukonga.miuix.kmp.basic.Icon

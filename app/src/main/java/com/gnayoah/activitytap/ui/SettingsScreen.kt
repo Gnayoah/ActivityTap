@@ -1,4 +1,4 @@
-package com.activitytap.app.ui
+package com.gnayoah.activitytap.ui
 
 import android.content.Intent
 import android.net.Uri
@@ -25,8 +25,8 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import com.activitytap.app.R
-import com.activitytap.app.data.AppLanguage
+import com.gnayoah.activitytap.R
+import com.gnayoah.activitytap.data.AppLanguage
 import top.yukonga.miuix.kmp.basic.BasicComponent
 import top.yukonga.miuix.kmp.basic.ButtonDefaults
 import top.yukonga.miuix.kmp.basic.Card

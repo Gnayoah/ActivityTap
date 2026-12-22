@@ -1,12 +1,12 @@
-package com.activitytap.app
+package com.gnayoah.activitytap
 
 import android.content.Context
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import com.activitytap.app.data.AppLanguage
-import com.activitytap.app.ui.ActivityTapApp
+import com.gnayoah.activitytap.data.AppLanguage
+import com.gnayoah.activitytap.ui.ActivityTapApp
 
 class MainActivity : ComponentActivity() {
     override fun attachBaseContext(newBase: Context) {

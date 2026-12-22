@@ -1,4 +1,4 @@
-package com.activitytap.app.data
+package com.gnayoah.activitytap.data
 
 import android.content.Context
 import androidx.core.content.edit

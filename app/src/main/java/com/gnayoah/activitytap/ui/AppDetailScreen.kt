@@ -1,4 +1,4 @@
-package com.activitytap.app.ui
+package com.gnayoah.activitytap.ui
 
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.runtime.mutableStateOf
@@ -30,10 +30,10 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.res.stringResource
 import androidx.core.content.getSystemService
-import com.activitytap.app.R
-import com.activitytap.app.data.ActivityEntry
-import com.activitytap.app.data.AppDetail
-import com.activitytap.app.data.AppRepository
+import com.gnayoah.activitytap.R
+import com.gnayoah.activitytap.data.ActivityEntry
+import com.gnayoah.activitytap.data.AppDetail
+import com.gnayoah.activitytap.data.AppRepository
 import top.yukonga.miuix.kmp.basic.BasicComponent
 import top.yukonga.miuix.kmp.basic.Card
 import top.yukonga.miuix.kmp.basic.Icon

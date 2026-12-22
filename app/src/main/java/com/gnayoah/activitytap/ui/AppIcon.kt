@@ -1,4 +1,4 @@
-package com.activitytap.app.ui
+package com.gnayoah.activitytap.ui
 
 import android.util.LruCache
 import androidx.compose.foundation.Image

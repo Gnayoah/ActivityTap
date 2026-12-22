@@ -1,4 +1,4 @@
-package com.activitytap.app.data
+package com.gnayoah.activitytap.data
 
 import android.content.Context
 import android.content.Intent
@@ -6,7 +6,7 @@ import android.content.pm.ApplicationInfo
 import android.content.pm.PackageManager
 import android.os.Build
 import androidx.annotation.StringRes
-import com.activitytap.app.R
+import com.gnayoah.activitytap.R
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 

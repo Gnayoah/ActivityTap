@@ -1,4 +1,4 @@
-package com.activitytap.app.data
+package com.gnayoah.activitytap.data
 
 import android.app.Activity
 import android.app.LocaleManager
@@ -7,7 +7,7 @@ import android.content.res.Configuration
 import android.os.Build
 import android.os.LocaleList
 import androidx.annotation.StringRes
-import com.activitytap.app.R
+import com.gnayoah.activitytap.R
 import java.util.Locale
 
 /** 应用内语言。tag 为空表示跟随系统。 */

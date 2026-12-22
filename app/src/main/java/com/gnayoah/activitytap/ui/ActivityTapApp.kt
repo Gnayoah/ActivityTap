@@ -1,4 +1,4 @@
-package com.activitytap.app.ui
+package com.gnayoah.activitytap.ui
 
 import android.os.Build
 import androidx.activity.compose.BackHandler
@@ -26,9 +26,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.compose.LifecycleResumeEffect
-import com.activitytap.app.data.AppInfo
-import com.activitytap.app.data.AppRepository
-import com.activitytap.app.data.Prefs
+import com.gnayoah.activitytap.data.AppInfo
+import com.gnayoah.activitytap.data.AppRepository
+import com.gnayoah.activitytap.data.Prefs
 import kotlinx.coroutines.launch
 import top.yukonga.miuix.kmp.basic.Scaffold
 import top.yukonga.miuix.kmp.blur.layerBackdrop
