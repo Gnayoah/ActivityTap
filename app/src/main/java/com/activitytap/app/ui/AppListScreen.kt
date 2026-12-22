@@ -1,4 +1,4 @@
-package com.settingpro.app.ui
+package com.activitytap.app.ui
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -31,9 +31,9 @@ import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import com.settingpro.app.R
-import com.settingpro.app.data.AppInfo
-import com.settingpro.app.data.SortMode
+import com.activitytap.app.R
+import com.activitytap.app.data.AppInfo
+import com.activitytap.app.data.SortMode
 import top.yukonga.miuix.kmp.basic.BasicComponent
 import top.yukonga.miuix.kmp.basic.DropdownImpl
 import top.yukonga.miuix.kmp.basic.Icon

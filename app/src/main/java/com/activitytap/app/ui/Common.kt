@@ -1,4 +1,4 @@
-package com.settingpro.app.ui
+package com.activitytap.app.ui
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box

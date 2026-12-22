@@ -14,5 +14,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "SettingPro"
+rootProject.name = "ActivityTap"
 include(":app")

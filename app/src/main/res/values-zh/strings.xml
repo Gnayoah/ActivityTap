@@ -1,5 +1,4 @@
 <resources>
-    <string name="app_name">隐启设置</string>
 
     <!-- 首页 -->
     <string name="app_count">共 %d 个应用</string>
@@ -36,7 +35,7 @@
     <string name="privacy_policy">隐私政策</string>
     <string name="revoke_consent">撤回隐私政策同意</string>
     <string name="revoke_confirm_title">撤回同意？</string>
-    <string name="revoke_confirm_message">撤回后隐启设置将停止读取已安装应用，你可以随时重新同意。如需同时撤回系统权限，请前往系统的应用设置。</string>
+    <string name="revoke_confirm_message">撤回后 ActivityTap 将停止读取已安装应用，你可以随时重新同意。如需同时撤回系统权限，请前往系统的应用设置。</string>
     <string name="cancel">取消</string>
     <string name="revoke">撤回</string>
     <string name="section_about">关于</string>
@@ -47,7 +46,7 @@
     <!-- 首次使用弹窗 -->
     <string name="agree">同意</string>
     <string name="disagree">不同意</string>
-    <string name="welcome_title">欢迎使用隐启设置</string>
+    <string name="welcome_title">欢迎使用 ActivityTap</string>
     <string name="consent_read_prefix">点击“同意”即表示你已阅读并同意</string>
     <string name="consent_link">《隐私政策》</string>
     <string name="consent_read_suffix"></string>
@@ -57,7 +56,7 @@
     <string name="policy_updated">更新日期：%s</string>
     <string name="policy_date">2026 年 12 月 21 日</string>
     <string name="policy_intro_title">引言</string>
-    <string name="policy_intro">隐启设置（以下简称“本应用”）非常重视你的隐私。本政策说明本应用会访问哪些信息、如何使用这些信息，以及你拥有的权利。请在使用本应用前仔细阅读。</string>
+    <string name="policy_intro">ActivityTap（以下简称“本应用”）非常重视你的隐私。本政策说明本应用会访问哪些信息、如何使用这些信息，以及你拥有的权利。请在使用本应用前仔细阅读。</string>
     <string name="policy_access_title">我们访问的信息</string>
     <string name="policy_access">• 已安装应用列表：包括应用名称、包名、图标、版本号以及是否为系统应用。\n• 应用的活动（Activity）信息：各应用在清单中声明的活动类名、是否导出、是否启用。\n\n以上信息均通过 Android 系统接口在本机读取。本应用不会访问你的通讯录、短信、位置、相册、账号等其他个人信息。</string>
     <string name="policy_use_title">信息的使用方式</string>

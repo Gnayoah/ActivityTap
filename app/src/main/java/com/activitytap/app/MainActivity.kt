@@ -1,12 +1,12 @@
-package com.settingpro.app
+package com.activitytap.app
 
 import android.content.Context
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import com.settingpro.app.data.AppLanguage
-import com.settingpro.app.ui.SettingProApp
+import com.activitytap.app.data.AppLanguage
+import com.activitytap.app.ui.ActivityTapApp
 
 class MainActivity : ComponentActivity() {
     override fun attachBaseContext(newBase: Context) {
@@ -16,6 +16,6 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
-        setContent { SettingProApp() }
+        setContent { ActivityTapApp() }
     }
 }

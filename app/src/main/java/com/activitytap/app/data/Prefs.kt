@@ -1,4 +1,4 @@
-package com.settingpro.app.data
+package com.activitytap.app.data
 
 import android.content.Context
 import androidx.core.content.edit

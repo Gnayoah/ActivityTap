@@ -1,6 +1,6 @@
 [简体中文](https://github.com/Gnayoah/SettingPro/blob/main/README_CN.md)
 
-# SettingPro 
+# ActivityTap
 ![GitHub Repo stars](https://img.shields.io/github/stars/dropwave/settingpro?style=flat)
 ![created](https://img.shields.io/github/created-at/DropWave/SettingPro) 
 ![version](https://img.shields.io/github/v/release/Dropwave/Settingpro)
@@ -13,7 +13,7 @@ Development & Design: Haoyang
 
 ## Introduce
 
-SettingPro (隐启设置) lists every app installed on your device, shows the activities each one declares, and lets you open any of them with one tap.
+ActivityTap lists every app installed on your device, shows the activities each one declares, and lets you open any of them with one tap.
 
 - **App list**: search by app name or package name. Sort by name, install time or update time. System apps are not shown by default and can be turned on from the "More" menu.
 - **Activity details**: open an app to see its version and every activity it declares. Non-exported and disabled activities are marked. Tap an activity to launch it, or copy its package and class name.

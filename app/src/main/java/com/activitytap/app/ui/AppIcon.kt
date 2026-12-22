@@ -1,4 +1,4 @@
-package com.settingpro.app.ui
+package com.activitytap.app.ui
 
 import android.util.LruCache
 import androidx.compose.foundation.Image

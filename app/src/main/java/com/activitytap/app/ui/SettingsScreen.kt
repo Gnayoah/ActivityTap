@@ -1,4 +1,4 @@
-package com.settingpro.app.ui
+package com.activitytap.app.ui
 
 import androidx.activity.compose.LocalActivity
 import androidx.compose.foundation.background
@@ -23,8 +23,8 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import com.settingpro.app.R
-import com.settingpro.app.data.AppLanguage
+import com.activitytap.app.R
+import com.activitytap.app.data.AppLanguage
 import top.yukonga.miuix.kmp.basic.BasicComponent
 import top.yukonga.miuix.kmp.basic.ButtonDefaults
 import top.yukonga.miuix.kmp.basic.Card

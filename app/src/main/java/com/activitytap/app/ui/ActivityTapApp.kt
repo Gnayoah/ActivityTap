@@ -1,4 +1,4 @@
-package com.settingpro.app.ui
+package com.activitytap.app.ui
 
 import android.os.Build
 import androidx.activity.compose.BackHandler
@@ -26,9 +26,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.compose.LifecycleResumeEffect
-import com.settingpro.app.data.AppInfo
-import com.settingpro.app.data.AppRepository
-import com.settingpro.app.data.Prefs
+import com.activitytap.app.data.AppInfo
+import com.activitytap.app.data.AppRepository
+import com.activitytap.app.data.Prefs
 import kotlinx.coroutines.launch
 import top.yukonga.miuix.kmp.basic.Scaffold
 import top.yukonga.miuix.kmp.blur.layerBackdrop
@@ -48,7 +48,7 @@ private sealed interface Route : NavKey {
 }
 
 @Composable
-fun SettingProApp() {
+fun ActivityTapApp() {
     val controller = remember { ThemeController(ColorSchemeMode.System) }
     MiuixTheme(controller = controller) {
         val context = LocalContext.current

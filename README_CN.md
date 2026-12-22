@@ -1,4 +1,4 @@
-# 隐启设置
+# ActivityTap
 ![GitHub Repo stars](https://img.shields.io/github/stars/dropwave/settingpro?style=flat)
 ![created](https://img.shields.io/github/created-at/DropWave/SettingPro) 
 ![version](https://img.shields.io/github/v/release/Dropwave/Settingpro)
@@ -10,7 +10,7 @@
 
 ## 介绍
 
-隐启设置（SettingPro）列出设备上安装的所有应用，并显示每个应用声明的活动（Activity），点一下就能打开其中任意一个。
+ActivityTap 列出设备上安装的所有应用，并显示每个应用声明的活动（Activity），点一下就能打开其中任意一个。
 
 - **应用列表**：可按应用名或包名搜索，按名称、安装时间或更新时间排序。系统应用默认不显示，可在"更多"菜单里打开。
 - **活动详情**：点进应用可查看版本号和它声明的所有活动，未导出、已停用的活动会单独标出。点击活动即可启动，也可以复制包名和类名。

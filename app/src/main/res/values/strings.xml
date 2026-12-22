@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">SettingPro</string>
+    <string name="app_name">ActivityTap</string>
 
     <!-- 首页 -->
     <string name="app_count">%d apps</string>
@@ -38,7 +38,7 @@
     <string name="privacy_policy">Privacy policy</string>
     <string name="revoke_consent">Revoke consent</string>
     <string name="revoke_confirm_title">Revoke consent?</string>
-    <string name="revoke_confirm_message">SettingPro will stop reading your installed apps. You can agree again at any time. To also revoke the system permission, go to the system app settings.</string>
+    <string name="revoke_confirm_message">ActivityTap will stop reading your installed apps. You can agree again at any time. To also revoke the system permission, go to the system app settings.</string>
     <string name="cancel">Cancel</string>
     <string name="revoke">Revoke</string>
     <string name="section_about">About</string>
@@ -49,7 +49,7 @@
     <!-- 首次使用弹窗 -->
     <string name="agree">Agree</string>
     <string name="disagree">Disagree</string>
-    <string name="welcome_title">Welcome to SettingPro</string>
+    <string name="welcome_title">Welcome to ActivityTap</string>
     <string name="consent_read_prefix">By tapping \"Agree\", you confirm that you have read and agree to the\u0020</string>
     <string name="consent_link">Privacy Policy</string>
     <string name="consent_read_suffix">.</string>
@@ -59,7 +59,7 @@
     <string name="policy_updated">Last updated: %s</string>
     <string name="policy_date">December 21, 2026</string>
     <string name="policy_intro_title">Introduction</string>
-    <string name="policy_intro">SettingPro (\"the app\") takes your privacy seriously. This policy explains what information the app accesses, how it is used, and your rights. Please read it carefully before using the app.</string>
+    <string name="policy_intro">ActivityTap (\"the app\") takes your privacy seriously. This policy explains what information the app accesses, how it is used, and your rights. Please read it carefully before using the app.</string>
     <string name="policy_access_title">Information we access</string>
     <string name="policy_access">• Installed apps: app name, package name, icon, version, and whether it is a system app.\n• Activity information: the activity class names each app declares in its manifest, and whether they are exported or enabled.\n\nAll of this is read on your device through Android system APIs. The app does not access your contacts, messages, location, photos, accounts or any other personal data.</string>
     <string name="policy_use_title">How we use it</string>

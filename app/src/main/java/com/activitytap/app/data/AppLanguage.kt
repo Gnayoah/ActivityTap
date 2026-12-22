@@ -1,4 +1,4 @@
-package com.settingpro.app.data
+package com.activitytap.app.data
 
 import android.app.Activity
 import android.app.LocaleManager
@@ -7,7 +7,7 @@ import android.content.res.Configuration
 import android.os.Build
 import android.os.LocaleList
 import androidx.annotation.StringRes
-import com.settingpro.app.R
+import com.activitytap.app.R
 import java.util.Locale
 
 /** 应用内语言。tag 为空表示跟随系统。 */

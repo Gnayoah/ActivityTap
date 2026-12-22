@@ -1,4 +1,4 @@
-package com.settingpro.app.ui
+package com.activitytap.app.ui
 
 import android.content.ClipData
 import android.content.ClipboardManager
@@ -25,10 +25,10 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.res.stringResource
 import androidx.core.content.getSystemService
-import com.settingpro.app.R
-import com.settingpro.app.data.ActivityEntry
-import com.settingpro.app.data.AppDetail
-import com.settingpro.app.data.AppRepository
+import com.activitytap.app.R
+import com.activitytap.app.data.ActivityEntry
+import com.activitytap.app.data.AppDetail
+import com.activitytap.app.data.AppRepository
 import top.yukonga.miuix.kmp.basic.BasicComponent
 import top.yukonga.miuix.kmp.basic.Card
 import top.yukonga.miuix.kmp.basic.Icon
