@@ -1,0 +1,178 @@
+package com.settingpro.app.ui
+
+import android.content.ClipData
+import android.content.ClipboardManager
+import android.widget.Toast
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.asPaddingValues
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.navigationBars
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.produceState
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.input.nestedscroll.nestedScroll
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.unit.dp
+import androidx.core.content.getSystemService
+import com.settingpro.app.data.ActivityEntry
+import com.settingpro.app.data.AppDetail
+import com.settingpro.app.data.AppRepository
+import top.yukonga.miuix.kmp.basic.BasicComponent
+import top.yukonga.miuix.kmp.basic.Card
+import top.yukonga.miuix.kmp.basic.Icon
+import top.yukonga.miuix.kmp.basic.IconButton
+import top.yukonga.miuix.kmp.basic.MiuixScrollBehavior
+import top.yukonga.miuix.kmp.basic.Scaffold
+import top.yukonga.miuix.kmp.basic.SmallTitle
+import top.yukonga.miuix.kmp.basic.Text
+import top.yukonga.miuix.kmp.basic.TopAppBar
+import top.yukonga.miuix.kmp.icon.MiuixIcons
+import top.yukonga.miuix.kmp.icon.extended.Back
+import top.yukonga.miuix.kmp.icon.extended.Copy
+import top.yukonga.miuix.kmp.theme.MiuixTheme
+import top.yukonga.miuix.kmp.utils.overScrollVertical
+
+@Composable
+fun AppDetailScreen(
+    packageName: String,
+    label: String,
+    onBack: () -> Unit,
+) {
+    val context = LocalContext.current
+    val scrollBehavior = MiuixScrollBehavior()
+    val detail by produceState<AppDetail?>(null, packageName) {
+        value = AppRepository.loadDetail(context, packageName)
+    }
+
+    fun copy(text: String) {
+        context.getSystemService<ClipboardManager>()
+            ?.setPrimaryClip(ClipData.newPlainText("activity", text))
+        Toast.makeText(context, "已复制", Toast.LENGTH_SHORT).show()
+    }
+
+    Scaffold(
+        topBar = {
+            TopAppBar(
+                title = label,
+                scrollBehavior = scrollBehavior,
+                navigationIcon = {
+                    IconButton(onClick = onBack, modifier = Modifier.padding(start = 16.dp)) {
+                        Icon(imageVector = MiuixIcons.Back, contentDescription = "返回")
+                    }
+                },
+            )
+        },
+    ) { padding ->
+        val d = detail
+        if (d == null) {
+            CenterLoading(Modifier.padding(padding))
+            return@Scaffold
+        }
+        LazyColumn(
+            modifier = Modifier
+                .fillMaxHeight()
+                .overScrollVertical()
+                .nestedScroll(scrollBehavior.nestedScrollConnection),
+            contentPadding = PaddingValues(top = padding.calculateTopPadding()),
+            overscrollEffect = null,
+        ) {
+            item(key = "header") {
+                Card(modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp)) {
+                    BasicComponent(
+                        title = label,
+                        summary = buildString {
+                            append(packageName)
+                            d.versionName?.let { append("\n版本 ").append(it) }
+                        },
+                        startAction = { AppIcon(packageName, Modifier.padding(end = 12.dp), size = 52.dp) },
+                        endActions = { CopyButton { copy(packageName) } },
+                    )
+                }
+            }
+            item(key = "title") {
+                SmallTitle(text = "活动（${d.activities.size}）· 点击启动")
+            }
+            if (d.activities.isEmpty()) {
+                item(key = "empty") { EmptyHint("该应用没有声明活动，或无法读取") }
+            }
+            itemsIndexed(d.activities, key = { _, a -> a.name }) { index, activity ->
+                ActivityItem(
+                    activity = activity,
+                    modifier = Modifier.cardGroupItem(index, d.activities.size),
+                    onClick = {
+                        AppRepository.launch(context, packageName, activity.name)?.let {
+                            Toast.makeText(context, it, Toast.LENGTH_SHORT).show()
+                        }
+                    },
+                    onCopy = { copy(activity.name) },
+                )
+            }
+            item(key = "bottom") {
+                Spacer(Modifier.height(12.dp + WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()))
+            }
+        }
+    }
+}
+
+@Composable
+private fun ActivityItem(
+    activity: ActivityEntry,
+    modifier: Modifier,
+    onClick: () -> Unit,
+    onCopy: () -> Unit,
+) {
+    BasicComponent(
+        modifier = modifier,
+        onClick = onClick,
+        endActions = { CopyButton(onCopy) },
+    ) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Text(
+                text = activity.shortName,
+                style = MiuixTheme.textStyles.headline1,
+                color = MiuixTheme.colorScheme.onSurface,
+                modifier = Modifier.weight(1f, fill = false),
+            )
+            if (!activity.exported) Tag("未导出")
+            if (!activity.enabled) Tag("已禁用")
+        }
+        Column {
+            Text(
+                text = activity.name,
+                style = MiuixTheme.textStyles.body2,
+                color = MiuixTheme.colorScheme.onSurfaceVariantSummary,
+            )
+        }
+    }
+}
+
+@Composable
+private fun Tag(text: String) {
+    Text(
+        text = text,
+        style = MiuixTheme.textStyles.footnote2,
+        color = MiuixTheme.colorScheme.onSurfaceVariantActions,
+        modifier = Modifier.padding(start = 6.dp),
+    )
+}
+
+@Composable
+private fun CopyButton(onClick: () -> Unit) {
+    IconButton(onClick = onClick) {
+        Icon(
+            imageVector = MiuixIcons.Copy,
+            contentDescription = "复制",
+            tint = MiuixTheme.colorScheme.onSurfaceVariantActions,
+        )
+    }
+}
