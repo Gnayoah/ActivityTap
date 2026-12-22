@@ -19,12 +19,6 @@ Browse the activities of every installed app and launch them directly.
 
 ActivityTap lists every app installed on your device, shows the activities each one declares, and lets you open any of them with one tap.
 
-- **App list**: search by app name or package name. Sort by name, install time or update time. System apps are not shown by default and can be turned on from the "More" menu.
-- **Activity details**: open an app to see its version and every activity it declares. Non-exported and disabled activities are marked. Tap an activity to launch it, or copy its package and class name.
-- **Privacy first**: everything is read and processed on the device. Nothing is uploaded and the app needs no network access.
-- **HyperOS style**: built with Jetpack Compose and [miuix](https://github.com/compose-miuix-ui/miuix), with a liquid-glass bottom bar, light and dark themes, and Chinese and English interfaces.
-
-Requires Android 8.0 or later. Only exported activities can be launched by other apps, so some pages in the list may refuse to open.
 
 ## Star History
 
